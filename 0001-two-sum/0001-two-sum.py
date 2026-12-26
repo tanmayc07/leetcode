@@ -1,11 +1,11 @@
 class Solution:
     def twoSum(self, nums: List[int], target: int) -> List[int]:
-        hm = {}
+        hm = defaultdict()
 
-        for i in range(len(nums)):
-            if target - nums[i] in hm:
-                return [i, hm[target-nums[i]]]
+        for i, num in enumerate(nums):
+            if target-num in hm:
+                return [i, hm.get(target-num)]
             else:
-                hm[nums[i]] = i
+                hm[num] = i
         
-        return [0,0]
+        return [0, 0]
