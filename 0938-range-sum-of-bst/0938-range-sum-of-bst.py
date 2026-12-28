@@ -5,13 +5,14 @@
 #         self.left = left
 #         self.right = right
 class Solution:
-    def rangeSumBST(self, root: Optional[TreeNode], low: int, high: int) -> int:
-        self.s = 0
-        def dfs(root):
-            if not root: return
-            dfs(root.left)
-            if low<=root.val<=high: self.s+=root.val
-            dfs(root.right)
+    def rangeSumBST(self, root: TreeNode | None, low: int, high: int) -> int:
+        if root:
+            left, right = 0, 0
+            if root.left: left = self.rangeSumBST(root.left, low, high)
+            if root.right: right = self.rangeSumBST(root.right, low, high)
+            if root.val >= low and root.val <= high:
+                return root.val + left + right
+            else:
+                return 0 + left + right
 
-        dfs(root)
-        return self.s
+        
